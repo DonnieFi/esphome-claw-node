@@ -1,0 +1,18 @@
+# Include alongside your existing Waveshare ESP32-S3-AUDIO-Board voice package.
+# This is not a complete firmware configuration and does not define audio pins.
+external_components:
+  - source:
+      type: local
+      path: !secret esphome_claw_components
+    components: [openclaw_node]
+
+openclaw_node:
+  id: claw_node
+  device_family: waveshare-esp32-s3-audio
+  official_source: !secret openclaw_source
+  gateway_url: !secret openclaw_gateway_url
+  display_name: ESPHome Claw Voice Preview
+  # For first pairing, enable exactly one credential below.
+  # device_token: !secret openclaw_device_token
+  # setup_code: !secret openclaw_setup_code
+  # tls_ca_pem: !secret openclaw_tls_ca_pem
